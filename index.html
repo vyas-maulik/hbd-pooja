@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Happy Silver Jubilee Pooja! 🎂✨</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9a8d4, #fbc2eb, #a6c1ee, #c9e4de);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: #222;
+            overflow-x: hidden;
+            position: relative;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(3.2rem, 9vw, 6.2rem);
+            color: #ff006e;
+            text-shadow: 0 0 20px #ff006e88, 0 0 40px #ff006e44;
+            margin: 40px 15px 10px;
+            letter-spacing: 2px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff006e88, 0 0 20px #ff006e44;
+            }
+
+            to {
+                text-shadow: 0 0 30px #ff006e, 0 0 60px #ff006e66;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.7rem;
+            color: #333;
+            margin-bottom: 35px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cake-area {
+            margin: 50px auto;
+            position: relative;
+            width: 340px;
+            height: 340px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .cake {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1.4s ease;
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, #ff99d6, #ff4d94);
+            border-radius: 18px;
+            box-shadow:
+                inset 0 10px 20px rgba(255, 255, 255, 0.4),
+                0 12px 30px rgba(0, 0, 0, 0.35);
+            transition: all 1.1s ease;
+        }
+
+        .layer1 {
+            width: 280px;
+            height: 78px;
+            bottom: 0;
+            z-index: 3;
+        }
+
+        .layer2 {
+            width: 250px;
+            height: 72px;
+            bottom: 74px;
+            z-index: 2;
+        }
+
+        .layer3 {
+            width: 220px;
+            height: 66px;
+            bottom: 142px;
+            z-index: 1;
+        }
+
+        .candle {
+            position: absolute;
+            width: 18px;
+            height: 70px;
+            background: linear-gradient(#fff, #f5f5f5);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 210px;
+            border-radius: 8px 8px 0 0;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .flame {
+            width: 28px;
+            height: 38px;
+            background: radial-gradient(circle at 50% 30%, #fff, #fff176, #ff8c00, transparent);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -32px;
+            left: -5px;
+            animation: flicker 1.6s infinite alternate;
+            box-shadow: 0 0 20px #ffeb3b88;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+
+            50% {
+                transform: scale(1.25) translateY(-5px);
+            }
+        }
+
+        .piece {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            background: #ff80c4;
+            border-radius: 10px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .exploded .layer {
+            opacity: 0.94;
+        }
+
+        .exploded .layer1 {
+            transform: translateX(-50%) translateY(18px) rotate(6deg);
+        }
+
+        .exploded .layer2 {
+            transform: translateX(-50%) translateY(12px) rotate(-8deg);
+        }
+
+        .exploded .layer3 {
+            transform: translateX(-50%) translateY(8px) rotate(10deg);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff006e, #ff5e92);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 30px;
+            box-shadow: 0 8px 25px rgba(255, 0, 110, 0.6);
+            transition: all 0.35s;
+        }
+
+        .btn:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 16px 40px rgba(255, 0, 110, 0.7);
+        }
+
+        .balloons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 48px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, white 10%, currentColor 50%, transparent 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.9;
+            animation: float 14s infinite linear;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh) scale(0.5) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-30vh) scale(1.1) rotate(360deg);
+            }
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        footer {
+            margin: 70px 20px 50px;
+            font-size: 1.2rem;
+            color: #444;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fireworks"></canvas>
+    <div class="balloons" id="balloons"></div>
+
+    <div class="container">
+        <h1>Happy Silver Jubilee<br>Pooja! 🎂✨</h1>
+        <div class="subtitle">25 Magical Years of Wonderful You! 🥂💖</div>
+
+        <div class="cake-area" id="cakeArea">
+            <div class="cake" id="cake">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="layer layer1"></div>
+                <div class="layer layer2"></div>
+                <div class="layer layer3"></div>
+
+                <!-- Flying pieces -->
+                <div class="piece" style="left:12%; bottom:55%;"></div>
+                <div class="piece" style="left:32%; bottom:80%;"></div>
+                <div class="piece" style="left:52%; bottom:95%;"></div>
+                <div class="piece" style="left:72%; bottom:65%;"></div>
+                <div class="piece" style="left:88%; bottom:45%;"></div>
+            </div>
+        </div>
+
+        <p style="font-size:1.6rem; margin:35px 0; color:#333; font-weight:600;">
+            Tap the cake to celebrate! 🎉💥
+        </p>
+
+        <button class="btn" id="playBtn">🎵 Play Happy Birthday Song</button>
+    </div>
+
+    <footer>
+        With endless love, sparkles & best wishes ✨<br>
+        — Maulik 💕
+    </footer>
+
+    <audio id="birthdaySong" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Music
+        const playBtn = document.getElementById('playBtn');
+        const audio = document.getElementById('birthdaySong');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(() => { });
+                playBtn.textContent = "🎵 Pause Song";
+            } else {
+                audio.pause();
+                playBtn.textContent = "🎵 Play Happy Birthday Song";
+            }
+        });
+
+        // Cake explosion
+        const cake = document.getElementById('cake');
+        let exploded = false;
+
+        cake.addEventListener('click', () => {
+            if (exploded) return;
+            exploded = true;
+
+            document.querySelector('.flame').style.display = 'none';
+
+            cake.classList.add('exploded');
+
+            setTimeout(() => {
+                document.querySelectorAll('.layer').forEach((l, i) => {
+                    l.style.transition = 'all 1.3s cubic-bezier(.25,.8,.25,1)';
+                    l.style.transitionDelay = `${i * 0.15}s`;
+                });
+            }, 80);
+
+            // Flying pieces
+            document.querySelectorAll('.piece').forEach((p, i) => {
+                const angle = (i - 2) * 60 + (Math.random() * 80 - 40);
+                const dist = 180 + Math.random() * 140;
+                const rot = Math.random() * 1600 - 800;
+
+                p.style.transition = `all ${1.1 + Math.random() * 0.8}s cubic-bezier(.16,.82,.4,1.36)`;
+                p.style.transform = `translate(${Math.cos(angle * Math.PI / 180) * dist}px, -${Math.sin(angle * Math.PI / 180) * dist + 240}px) rotate(${rot}deg)`;
+                p.style.opacity = 0.97;
+                p.style.transitionDelay = `${0.35 + i * 0.14}s`;
+            });
+
+            createBalloons();
+            startFireworks();
+            startSparkles();
+        });
+
+        // Balloons
+        function createBalloons() {
+            const container = document.getElementById('balloons');
+            const colors = ['#ff006e', '#00d4ff', '#ffdd00', '#7c4dff', '#ff6bcb', '#00ff9d'];
+            for (let i = 0; i < 22; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.background = colors[i % colors.length];
+                b.style.animationDuration = (10 + Math.random() * 10) + 's';
+                b.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(b);
+            }
+        }
+
+        // Fireworks Canvas
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        let fireworks = [];
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.4) + 60;
+                this.speed = Math.random() * 4 + 5;
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                this.exploded = false;
+                this.particles = [];
+            }
+
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.speed;
+                    if (this.y <= this.targetY) this.explode();
+                } else {
+                    this.particles.forEach(p => p.update());
+                    this.particles = this.particles.filter(p => p.alpha > 0);
+                }
+            }
+
+            draw() {
+                if (!this.exploded) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'white';
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = this.color;
+                    ctx.fill();
+                } else {
+                    this.particles.forEach(p => p.draw());
+                }
+            }
+
+            explode() {
+                this.exploded = true;
+                for (let i = 0; i < 60; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 6 + 3;
+                this.alpha = 1;
+                this.friction = 0.97;
+                this.gravity = 0.06;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed - 7;
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= 0.012;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fillRect(this.x - 3, this.y - 3, 6, 6);
+                ctx.restore();
+            }
+        }
+
+        function startFireworks() {
+            setInterval(() => {
+                if (Math.random() < 0.7) {
+                    fireworks.push(new Firework());
+                }
+            }, 400);
+        }
+
+        function animateFireworks() {
+            ctx.fillStyle = 'rgba(0,0,0,0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            fireworks.forEach((fw, i) => {
+                fw.update();
+                fw.draw();
+                if (fw.exploded && fw.particles.length === 0) fireworks.splice(i, 1);
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        animateFireworks();
+
+        // Extra sparkles
+        function startSparkles() {
+            const colors = ['#ff0', '#f0f', '#0ff', '#ff69b4', '#7fffd4', '#ff006e'];
+            setInterval(() => {
+                const s = document.createElement('div');
+                s.style.cssText = `
+      position:fixed; width:8px; height:8px; border-radius:50%;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${Math.random() * 100}vw; top:${Math.random() * 100}vh;
+      pointer-events:none; z-index:15;
+      animation: sparkle 1.4s forwards;
+    `;
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 1500);
+            }, 300);
+        }
+    </script>
+
+    <style>
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(2.5) rotate(180deg);
+            }
+
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+
+</html>
